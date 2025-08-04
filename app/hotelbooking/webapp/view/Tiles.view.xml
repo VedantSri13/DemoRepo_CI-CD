@@ -1,0 +1,66 @@
+<mvc:View controllerName="hotelbooking.controller.Tiles"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout">
+    <Page id="page" title="{i18n>title}">
+        	<layout:VerticalLayout id="_IDGenVerticalLayout" class="sapUiResponsiveMargin">
+			<Title id="_IDGenTitle"
+				titleStyle="H2"
+				text="Welcome to Hotel Booking System"
+				class="sapUiTinyMarginBegin"/>
+			<layout:HorizontalLayout id="_IDGenHorizontalLayout" allowWrapping="true">
+				<GenericTile id="_IDGenGenericTile1"
+					class="sapUiTinyMarginBegin sapUiTinyMarginTop"
+					header="Available Hotels"
+					subheader="Across Location"
+					press=".onNavToHotels"
+                    >
+					<tileContent>
+						<TileContent id="_IDGenTileContent">
+							<content>
+								<NumericContent id="_IDGenNumericContent"
+									value="{
+										path: 'viewModel>/Hotels',
+                                        formatter: '.getHotelsCount'
+									}"
+									icon="sap-icon://addresses"/>
+							</content>
+						</TileContent>
+					</tileContent>
+				</GenericTile>
+				<GenericTile id="_IDGenGenericTile2"
+					class="sapUiTinyMarginBegin sapUiTinyMarginTop"
+					header="My Bookings"
+                    subheader="Profile">
+					<tileContent>
+						<TileContent id="_IDGenTileContent1">
+							<content>
+								<NumericContent id="_IDGenNumericContent1"
+									value="{
+										path: 'reviews>/UserReviews',
+										formatter: '.getEntityCount'
+									}"
+									icon="sap-icon://personnel-view"/>
+							</content>
+						</TileContent>
+					</tileContent>
+				</GenericTile>
+				<GenericTile id="_IDGenGenericTile3"
+					class="sapUiTinyMarginBegin sapUiTinyMarginTop"
+					header="Admin"
+					subheader="Special Access"
+					press=".onNavToChartContainer">
+					<tileContent>
+						<TileContent id="_IDGenTileContent2">
+							<content>
+								<ImageContent id="_IDGenImageContent" src="sap-icon://key-user-settings"/>
+							</content>
+						</TileContent>
+					</tileContent>
+				</GenericTile>
+				
+			</layout:HorizontalLayout>
+			
+		</layout:VerticalLayout>
+    </Page>
+</mvc:View>

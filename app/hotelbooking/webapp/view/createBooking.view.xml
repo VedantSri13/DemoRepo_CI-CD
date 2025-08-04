@@ -1,0 +1,76 @@
+<mvc:View controllerName="hotelbooking.controller.createBooking"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:tnt="sap.tnt">
+
+    <Page id="_IDGenPage1" title="Create Booking" showHeader="false">
+        <tnt:ToolHeader
+            id="toolHeader"
+        >
+            <ToolbarSpacer
+                id="_IDGenToolbarSpacer2"
+                width="15px"
+                
+            />
+            <Title id="_IDGenTitle2"
+                text="Create Booking"
+                wrapping="true"
+            />
+            <ToolbarSpacer id="_IDGenToolbarSpacer3" />
+            <HBox id="_IDGenHBox">
+                <Button
+                    id="_IDGenButton"
+                    text="Create"
+                    width="100px"
+                    press="onCreateBooking"
+                    type="Emphasized"
+                    visible="true"
+                />
+            </HBox>
+        </tnt:ToolHeader>
+        <content>
+            <l:SimpleForm id="_IDGenSimpleForm1" editable="true"  >
+                <core:Title id="_IDGenTitle"/>
+
+                <Label id="_IDGenLabel2" text="Guest Name" />
+                <VBox id="guestNameContainer">
+                    <HBox >
+                        <Input id="inpName" placeholder="Enter guest name" width="300px" />
+                        <Button  width="30px" icon="sap-icon://add" press="onAddGuestName" />
+                    </HBox>
+                </VBox>
+
+                <Label id="_IDGenLabel7" text="No. of Guests" />
+                <Input id="inpGuests" type="Number" width="300px" editable="false" value="1"/>
+
+                <Label id="_IDGenLabel3" text="Email" />
+                <Input id="inpEmail" type="Email" width="300px"/>
+
+                <Label id="_IDGenLabel4" text="Phone" />
+                <Input id="inpPhone" type="Tel" width="300px"/>
+
+                <Label id="_IDGenLabel5" text="Check-In Date" />
+                <DatePicker id="dpCheckIn" width="300px"/>
+
+                <Label id="_IDGenLabel6" text="Check-Out Date" />
+                <DatePicker id="dpCheckOut" width="300px"/>
+
+                <Label id="_IDGenLabel8" text="Rooms Booked" />
+                <Input id="inpRooms" type="Number" width="300px"/>
+
+                <core:Title id="_IDGenTitle1"/>
+
+                <Label id="_IDGenLabel" text="Hotel Name" />
+                <Input id="_IDGenInput" value="{hotelDetailsModel>/hotelName}" editable="false" width="300px"/>
+
+                <Label id="_IDGenLabel1" text="Price Per Night" />
+                <Input id="_IDGenInput1" value="{hotelDetailsModel>/Price}" editable="false" width="300px"/>
+                
+            </l:SimpleForm>
+            
+        </content>
+    </Page>
+</mvc:View>
